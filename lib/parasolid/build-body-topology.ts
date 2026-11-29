@@ -15,6 +15,7 @@ import {
 import { ref, configure, type EntityGraph } from "./entity-graph"
 import type { PreparedMesh } from "./types"
 import { edgeKey, normalOf, sub, unit } from "./mesh-math"
+import { planeXDirection } from "./plane-x-direction"
 
 interface MeshEdge {
   start: number
@@ -168,14 +169,15 @@ export function buildBodyTopology(
       loop.nextLoop = ref(faceLoops[j + 1])
     })
     const origin = points[cycle[0]!]!
+    const normal = normalOf(cycle, points)
     configure(plane, {
       localId: plane.id,
       ownerRef: ref(face),
       nextSurface: ref(planes[i + 1]),
       previousSurface: ref(planes[i - 1]),
       origin: new Vector3(origin),
-      normal: new Vector3(normalOf(cycle, points)),
-      xDirection: new Vector3(unit(sub(points[cycle[1]!]!, origin))),
+      normal: new Vector3(normal),
+      xDirection: new Vector3(planeXDirection({ cycle, points, normal })),
     })
     rings.forEach((ring, loopIndex) => {
       ring.forEach((finIndex, j) => {
