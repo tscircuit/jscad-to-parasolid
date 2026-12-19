@@ -42,7 +42,11 @@ export function preparePolygons(polygons: ParasolidPolygons, scale: number) {
     return index
   }
   let cycles = polygons.map((polygon) => {
-    const ids = polygon.map(vertex)
+    const rawIds = polygon.map(vertex)
+    const ids: number[] = []
+    for (const id of rawIds) {
+      if (ids[ids.length - 1] !== id) ids.push(id)
+    }
     if (ids.length > 1 && ids[0] === ids[ids.length - 1]) ids.pop()
     if (ids.length < 3 || new Set(ids).size !== ids.length) {
       throw new Error(

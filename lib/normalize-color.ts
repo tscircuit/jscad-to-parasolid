@@ -18,7 +18,7 @@ export function normalizeColor(
       )
     }
     const rgb = color.slice(0, 3)
-    const scale = rgb.some((channel) => channel > 1) ? 255 : 1
+    const scale = color.some((channel) => channel > 1) ? 255 : 1
     if (color.some((channel) => channel < 0 || channel > scale)) {
       throw new Error("Color channels must be in the range 0–1 or 0–255")
     }
